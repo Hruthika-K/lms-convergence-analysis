@@ -19,7 +19,7 @@ def various_step_size():
     errors.append(compute_cumulative_mse(e))
     labels.append(f"mu = {u}")
 
-  plot_multiple_mse(errors, labels, "Step Size Convergence Analysis")
+  return errors, labels, "Step Size Convergence Analysis"
 
 
 def analyze_filter_length():
@@ -42,8 +42,8 @@ def analyze_filter_length():
     labels.append(f"M = {M}")
     study_state_mse = compute_steady_state_mse(e)
     print(f"M = {M}: SS-MSE = {study_state_mse:.6f}")
-  
-  plot_multiple_mse(mse_curves, labels, "Filter Length Impact")
+
+  return mse_curves, labels, "Filter Length Impact"
 
 
 def analyze_step_size_detailed():
@@ -66,8 +66,8 @@ def analyze_step_size_detailed():
     labels.append(f"μ = {mu}")
     ss_mse = compute_steady_state_mse(e)
     print(f"μ = {mu}: SS-MSE = {ss_mse:.6f}")
-  
-  plot_multiple_mse(mse_curves, labels, "Step Size Impact")
+
+  return mse_curves, labels, "Step Size Impact"
 
 
 def stability_different_signals():
@@ -95,12 +95,12 @@ def stability_different_signals():
     # Normalize
     sig = sig / np.std(sig)
     d = generate_target(sig)
-    
+
     y, e = lms(sig, d, mu, M)
     mse_cum = compute_cumulative_mse(e)
     mse_curves.append(mse_cum)
     labels.append(name)
     ss_mse = compute_steady_state_mse(e)
     print(f"{name}: SS-MSE = {ss_mse:.6f}")
-  
-  plot_multiple_mse(mse_curves, labels, "Stability: Different Signal Types")
+
+  return mse_curves, labels, "Stability: Different Signal Types"
