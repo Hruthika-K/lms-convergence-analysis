@@ -76,3 +76,41 @@ def plot_mse_heatmap(mse_matrix, mu_values, M_values, title):
   plt.yticks(range(len(mu_values)), [f'{m:.3f}' for m in mu_values])
   plt.tight_layout()
   plt.show()
+
+
+def plot_gallery(mse_groups, label_groups, titles, ncols=2, figsize=(12, 8)):
+  """Plot multiple analysis results together in a grid of subplots.
+
+  - `mse_groups`: list of lists/arrays (each element is a list of MSE curves for one analysis)
+  - `label_groups`: list of label-lists matching `mse_groups`
+  - `titles`: list of subplot titles
+  """
+  nplots = len(mse_groups)
+  ncols = max(1, ncols)
+  nrows = (nplots + ncols - 1) // ncols
+
+  fig, axes = plt.subplots(nrows=nrows, ncols=ncols, figsize=figsize)
+  if nrows * ncols == 1:
+    axes = [axes]
+  else:
+    axes = axes.flatten()
+
+  for i in range(len(axes)):
+    ax = axes[i]
+    if i < nplots:
+      mse_list = mse_groups[i]
+      labels = label_groups[i]
+      for j, mse in enumerate(mse_list):
+        arr = np.asarray(mse, dtype=float)
+        arr = np.nan_to_num(arr, nan=0.0, posinf=1e12, neginf=0.0)
+        ax.plot(arr, label=labels[j], linewidth=1.8)
+      ax.set_title(titles[i], fontsize=12, fontweight='bold')
+      ax.set_xlabel('Iterations')
+      ax.set_ylabel('MSE')
+      ax.grid(True, alpha=0.3)
+      ax.legend(fontsize=9)
+    else:
+      ax.axis('off')
+
+  plt.tight_layout()
+  plt.show()
